@@ -30,21 +30,52 @@ The reads are mapped against the *Synechocystis* sp. PCC 6803 reference genome t
 
 ## Installation and Environment Setup
 
-This project uses Conda to manage the required bioinformatics tools.
+This project uses Conda to manage bioinformatics tools and their dependencies in an isolated environment.
 
-Create the Conda environment and install FastQC and MultiQC:
+The project includes an `environment.yml` file that specifies the environment name, Conda channels, and required software packages.
 
-```bash
-conda create -n ngs -c conda-forge -c bioconda fastqc multiqc -y
+The environment is named `ngs` and currently includes:
+
+- **FastQC:** Quality control of raw sequencing reads.
+- **MultiQC:** Aggregation and visualization of quality control reports.
+
+### 1. Environment Configuration
+
+The `environment.yml` file contains the following configuration:
+
+```yaml
+name: ngs
+
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - fastqc
+  - multiqc
 ```
 
-Activate the environment:
+Here, `name: ngs` defines the name of the Conda environment. This is the name used in the activation command.
+
+### 2. Create the Conda environment
+
+Run the following command from the project directory (where `environment.yml` is located):
+
+```bash
+conda env create -f environment.yml
+```
+
+This command creates the `ngs` environment and installs all the packages listed in `environment.yml`.
+
+### 3. Activate the environment
 
 ```bash
 conda activate ngs
 ```
 
-Check the installation:
+This activates the environment so that the installed bioinformatics tools are available.
+
+### 4. Check the installation
 
 ```bash
 fastqc --version
