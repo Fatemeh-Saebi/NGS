@@ -28,6 +28,30 @@ The reads are mapped against the *Synechocystis* sp. PCC 6803 reference genome t
 - BEDtools
 - IGV
 
+## Installation and Environment Setup
+
+This project uses Conda to manage the required bioinformatics tools.
+
+Create the Conda environment and install FastQC and MultiQC:
+
+```bash
+conda create -n ngs -c conda-forge -c bioconda fastqc multiqc -y
+```
+
+Activate the environment:
+
+```bash
+conda activate ngs
+```
+
+Check the installation:
+
+```bash
+fastqc --version
+multiqc --version
+```
+
+
 ## Repository Structure
 
 - `scripts/`: Analysis scripts
