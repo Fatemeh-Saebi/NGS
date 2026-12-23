@@ -53,6 +53,7 @@ channels:
 dependencies:
   - fastqc
   - multiqc
+  - trimmomatic
 ```
 
 Here, `name: ngs` defines the name of the Conda environment. This is the name used in the activation command.
