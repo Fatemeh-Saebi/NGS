@@ -54,6 +54,8 @@ dependencies:
   - fastqc
   - multiqc
   - trimmomatic
+  - bwa
+  - samtools
 ```
 
 Here, `name: ngs` defines the name of the Conda environment. This is the name used in the activation command.
@@ -81,6 +83,9 @@ This activates the environment so that the installed bioinformatics tools are av
 ```bash
 fastqc --version
 multiqc --version
+trimmomatic -version
+bwa
+samtools --version
 ```
 
 
