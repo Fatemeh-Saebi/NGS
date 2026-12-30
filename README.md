@@ -19,73 +19,57 @@ The reads are mapped against the *Synechocystis* sp. PCC 6803 reference genome t
 
 ## Tools
 
-- FastQC and MultiQC
-- Trimmomatic and Cutadapt
-- BWA-MEM
-- SAMtools
-- BCFtools
-- VCFtools
-- BEDtools
-- IGV
+- **FastQC and MultiQC:** quality control
+- **BBMap (Clumpify):** duplicate removal
+- **Cutadapt and Trimmomatic:** adapter removal and quality trimming
+- **BWA-MEM:** read mapping
+- **SAMtools:** BAM processing and mapping statistics
+- **BCFtools, VCFtools and BEDtools:** variant analysis
+- **IGV:** visualization
 
-## Installation and Environment Setup
+## Installation
 
-This project uses Conda to manage bioinformatics tools and their dependencies in an isolated environment.
-
-The project includes an `environment.yml` file that specifies the environment name, Conda channels, and required software packages.
-
-The environment is named `ngs` and currently includes:
-
-- **FastQC:** Quality control of raw sequencing reads.
-- **MultiQC:** Aggregation and visualization of quality control reports.
-
-### 1. Environment Configuration
-
-The `environment.yml` file contains the following configuration:
+All tools are listed in `environment.yml`:
 
 ```yaml
 name: ngs
-
 channels:
   - conda-forge
   - bioconda
-
 dependencies:
   - fastqc
   - multiqc
+  - bbmap
+  - cutadapt
   - trimmomatic
   - bwa
-  - samtools
+  - samtools>=1.10
+  - bcftools
+  - vcftools
+  - bedtools
+  - igv
 ```
 
-Here, `name: ngs` defines the name of the Conda environment. This is the name used in the activation command.
-
-### 2. Create the Conda environment
-
-Run the following command from the project directory (where `environment.yml` is located):
+Create and activate the environment from the project directory:
 
 ```bash
 conda env create -f environment.yml
-```
-
-This command creates the `ngs` environment and installs all the packages listed in `environment.yml`.
-
-### 3. Activate the environment
-
-```bash
 conda activate ngs
 ```
 
-This activates the environment so that the installed bioinformatics tools are available.
-
-### 4. Check the installation
+Check the installation:
 
 ```bash
 fastqc --version
 multiqc --version
+clumpify.sh --version
+cutadapt --version
 trimmomatic -version
 bwa
 samtools --version
+bcftools --version
+vcftools --version
+bedtools --version
 ```
 
 
