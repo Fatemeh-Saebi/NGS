@@ -1,18 +1,27 @@
 #!/bin/bash
-set -euo pipefail
-shopt -s nullglob
+set -e   # stop if any command fails
 
 REF="synechocystis/pcc6803.genome.fasta"
-mkdir -p results/mapping logs
+mkdir -p results logs
 
+# 1. Index the reference genome (only once)
 bwa index "$REF"
 
-for fq in results/trimmed/*_trimmed.fastq.gz; do
-    sample=$(basename "$fq" _trimmed.fastq.gz)
-    bam="results/mapping/${sample}.sorted.bam"
+for sample in BC3_Synechocystis CM_Synechocystis wt_Synechocystis; do
+    echo "$sample in process"
 
-    echo "${sample} in process"
-    bwa mem "$REF" "$fq" 2> "logs/${sample}_bwa.log" \
-        | samtools sort -o "$bam" -
-    samtools index "$bam"
+    # 2. Map reads -> SAM
+    bwa mem "$REF" "results/trimmed/${sample}_trimmed.fastq.gz" \
+        > "results/${sample}.sam" 2> "logs/${sample}_bwa.log"
+
+    # 3. Sort SAM -> BAM
+    samtools sort -o "results/${sample}.sorted.bam" "results/${sample}.sam"
+
+    # 4. Index BAM
+    samtools index "results/${sample}.sorted.bam"
+
+    # 5. Remove the large SAM file
+    rm "results/${sample}.sam"
 done
+
+echo "Read mapping completed!"
