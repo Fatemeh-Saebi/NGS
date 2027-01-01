@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-cd "$(dirname "$0")"    # run from the script's folder
+# run from the script's folder
 
 REF="../pcc6803.genome.fasta"
 
